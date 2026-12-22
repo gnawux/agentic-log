@@ -13,12 +13,13 @@ npm run dev
 
 浏览器打开 [http://localhost:3000](http://localhost:3000)。
 
-生产构建：
+生产构建会把静态站点输出到 `./out`：
 
 ```bash
 npm run build
-npm start
 ```
+
+推送到 `main` 后，GitHub Actions 会把 `./out` 部署到 GitHub Pages，自定义域名为 [https://al.wangxu.me](https://al.wangxu.me)。
 
 ## 如何新增一篇文章
 
