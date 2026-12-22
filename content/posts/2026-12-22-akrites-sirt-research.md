@@ -1,6 +1,6 @@
 ---
 title: "Akrites SIRT 深度调研：Linux Foundation 如何应对 AI 时代的开源漏洞洪峰"
-date: "2026-12-22"
+date: "2026-12-22 17:04"
 category: "深度汇总"
 tags: ["Akrites", "SIRT", "Linux Foundation", "AI Security", "Open Source", "CVD"]
 summary: "全面拆解 Linux Foundation 旗下 Akrites 项目的背景、共享 SIRT 与 TAP 自动化流水线架构、TLP 2.0 保密协作流程、成员与治理机制，以及与 Glasswing、Lightwell、Athena 等 2026 年 AI 安全计划的生态分工与现实挑战。"

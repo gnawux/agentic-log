@@ -48,17 +48,20 @@ summary: "一两句话概括本文，会出现在首页卡片和搜索结果中�
    | 字段 | 必填 | 说明 |
    | --- | --- | --- |
    | `title` | 是 | 文章标题 |
-   | `date` | 是 | `YYYY-MM-DD`，首页按日期倒序排列 |
+   | `date` | 是 | `YYYY-MM-DD`，或同一天发多篇时写 `YYYY-MM-DD HH:mm`（UTC+8）。也支持 ISO 时间戳。首页按时间倒序，最新文章在最上方 |
    | `category` | 是 | 使用 `日报` 或 `深度汇总`，对应首页分类页签 |
    | `tags` | 是 | 字符串数组，首页可点击筛选 |
    | `summary` | 是 | 摘要，参与首页即时搜索 |
+
+同一天发布多篇文章时，请在 `date` 里写上时间，例如 `date: "2026-12-23 09:30"`（UTC+8）。时间越晚，首页越靠前。若两篇文章的 `date` 完全相同，构建时会用该文件最近一次 git 提交时间打破平局；浅克隆拿不到 git 历史时，再按文件名稳定排序。
 
 4. 提交该 Markdown 文件。站点会在下次构建时自动收录新文章，并把它加入标题、摘要、标签和全文搜索。
 
 ## 现有文章
 
-- `content/posts/2026-12-22-x-agentic-daily.md`：日报
+- `content/posts/2026-12-22-akrites-sirt-research.md`：深度汇总
 - `content/posts/2026-12-22-eval-harness-engineering-guide.md`：深度汇总
+- `content/posts/2026-12-22-x-agentic-daily.md`：日报
 
 ## 功能
 
