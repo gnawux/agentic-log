@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArticleToc } from "@/components/ArticleToc";
-import { formatDate } from "@/lib/post-meta";
+import { formatDate, toDateTimeAttr } from "@/lib/post-meta";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
 
 type PageProps = {
@@ -38,7 +38,7 @@ export default async function PostPage({ params }: PageProps) {
         <article className="article">
           <header className="article-header">
             <div className="post-card-meta">
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <time dateTime={toDateTimeAttr(post.date)}>{formatDate(post.date)}</time>
               <span className="category-pill">{post.category}</span>
             </div>
             <h1>{post.title}</h1>

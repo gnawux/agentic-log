@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { formatDate, type SearchDoc } from "@/lib/post-meta";
+import { formatDate, toDateTimeAttr, type SearchDoc } from "@/lib/post-meta";
 
 const CATEGORIES = ["全部", "日报", "深度汇总"] as const;
 
@@ -116,7 +116,7 @@ export function ArchiveClient({
             <li key={post.slug}>
               <article className="post-card">
                 <div className="post-card-meta">
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  <time dateTime={toDateTimeAttr(post.date)}>{formatDate(post.date)}</time>
                   <span className="category-pill">{post.category}</span>
                 </div>
                 <h2>

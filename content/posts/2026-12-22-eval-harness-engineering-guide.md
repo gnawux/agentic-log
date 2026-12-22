@@ -1,6 +1,6 @@
 ---
 title: "从「拼模型」到「拼 Harness 与 Eval」：2026 Agent 工程深度梳理"
-date: "2026-12-22"
+date: "2026-12-22 14:50"
 category: "深度汇总"
 tags: ["Eval", "Harness", "Agentic", "LLM-as-Judge", "Benchmarks", "Engineering"]
 summary: "拆解 Wavestone 论文、LangChain 实战复盘、Awesome Evals、Harbor RewardKit 与多套从零搭 Harness 的开源教程，提炼反直觉观点、核心方法论、上手路径与项目清单。"

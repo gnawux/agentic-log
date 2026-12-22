@@ -1,6 +1,6 @@
 ---
 title: "X Agentic 技术热点日报（2026-12-22）"
-date: "2026-12-22"
+date: "2026-12-22 14:15"
 category: "日报"
 tags: ["Agentic", "Claude 5.6", "Harness", "Eval", "SpannerCG", "OpenHands", "NOCA"]
 summary: "Claude Opus/Sonnet 5.6 发布与使用条款争议、Boris Cherny 软件奇点长文、Pi Roam 公测、Google 开源 SpannerCG、micro1 收购 OpenHands、Harness & Eval 工程升温，以及 NVIDIA NOCA 开源。"
