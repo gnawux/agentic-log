@@ -1,0 +1,490 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #f3eee4;
+  --paper-2: #fffdf8;
+  --ink: #1c1915;
+  --muted: #6d655c;
+  --line: #ddd3c4;
+  --accent: #0f6b66;
+  --accent-soft: #d7ece9;
+  --shadow: 0 10px 30px rgba(48, 36, 18, 0.06);
+  --header: rgba(243, 238, 228, 0.88);
+}
+
+.dark {
+  --paper: #141311;
+  --paper-2: #1c1a17;
+  --ink: #ece6db;
+  --muted: #a79e93;
+  --line: #322e28;
+  --accent: #6fd0c8;
+  --accent-soft: #1d3331;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  --header: rgba(20, 19, 17, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(15, 107, 102, 0.08), transparent 50%),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Source Han Sans SC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--accent);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(14px);
+  background: var(--header);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header-inner,
+.site-main,
+.site-footer {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #f7fffe;
+  font-family: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong",
+    "WenQuanYi Micro Hei", "Droid Sans Fallback", serif;
+  font-weight: 700;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-text strong {
+  font-family: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong",
+    "WenQuanYi Micro Hei", "Droid Sans Fallback", serif;
+  font-size: 1.15rem;
+}
+
+.brand-text em {
+  font-style: normal;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.theme-toggle {
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.site-main {
+  padding: 32px 0 64px;
+}
+
+.site-footer {
+  padding: 0 0 32px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.hero h1,
+.article-header h1,
+.empty-state h1 {
+  font-family: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong",
+    "WenQuanYi Micro Hei", "Droid Sans Fallback", serif;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.hero h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+}
+
+.lede,
+.article-summary {
+  color: var(--muted);
+  max-width: 46rem;
+}
+
+.toolbar {
+  display: grid;
+  gap: 14px;
+  margin: 28px 0 18px;
+}
+
+.search-field input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font: inherit;
+  box-shadow: var(--shadow);
+}
+
+.category-tabs,
+.tag-row,
+.post-card-tags,
+.post-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab,
+.tag-chip,
+.category-pill {
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tab.active,
+.tag-chip.active,
+.category-pill {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.category-pill {
+  cursor: default;
+}
+
+.result-count,
+.post-card-meta,
+.empty-state {
+  color: var(--muted);
+}
+
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.post-card {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.post-card h2 {
+  margin: 10px 0 8px;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.post-card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-card h2 a:hover {
+  color: var(--accent);
+}
+
+.post-card p {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.article-page {
+  padding-top: 8px;
+}
+
+.back-link {
+  margin: 0 0 18px;
+}
+
+.back-link a {
+  text-decoration: none;
+}
+
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.article {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.article-header h1 {
+  margin: 12px 0;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.article-body {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.article-body h2,
+.article-body h3 {
+  font-family: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong",
+    "WenQuanYi Micro Hei", "Droid Sans Fallback", serif;
+  line-height: 1.4;
+  scroll-margin-top: 92px;
+}
+
+.article-body h2 {
+  margin: 2.2rem 0 0.8rem;
+  font-size: 1.45rem;
+}
+
+.article-body h3 {
+  margin: 1.6rem 0 0.6rem;
+  font-size: 1.18rem;
+}
+
+.article-body p,
+.article-body ul,
+.article-body ol,
+.article-body blockquote,
+.article-body pre,
+.table-scroll {
+  margin: 0 0 1rem;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 1.3rem;
+}
+
+.article-body li + li {
+  margin-top: 0.35rem;
+}
+
+.article-body blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.2rem 0 0.2rem 1rem;
+  color: var(--muted);
+}
+
+.article-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  background: var(--accent-soft);
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+}
+
+.article-body pre {
+  overflow-x: auto;
+  background: #1b1a17;
+  color: #f4efe6;
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+
+.article-body pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.table-scroll {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.article-body table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.article-body th,
+.article-body td {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-body th {
+  background: var(--accent-soft);
+  white-space: nowrap;
+}
+
+.toc-desktop {
+  display: none;
+}
+
+.toc-mobile {
+  order: -1;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+
+.toc-mobile summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.toc-title {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.toc-desktop ol,
+.toc-mobile ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-desktop a,
+.toc-mobile a {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 0;
+  font-size: 0.92rem;
+}
+
+.toc-desktop a.active,
+.toc-mobile a.active,
+.toc-desktop a:hover,
+.toc-mobile a:hover {
+  color: var(--accent);
+}
+
+.toc-h3 {
+  padding-left: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (min-width: 960px) {
+  .article-layout {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    align-items: start;
+  }
+
+  .toc-mobile {
+    display: none;
+  }
+
+  .toc-desktop {
+    display: block;
+    position: sticky;
+    top: 92px;
+    max-height: calc(100vh - 120px);
+    overflow: auto;
+    padding-left: 8px;
+    border-left: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header-inner,
+  .site-main,
+  .site-footer {
+    width: min(1120px, calc(100% - 20px));
+  }
+
+  .brand-text em {
+    display: none;
+  }
+
+  .post-card,
+  .article-header {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .post-card {
+    padding: 16px;
+  }
+}
