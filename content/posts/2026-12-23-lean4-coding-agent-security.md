@@ -140,3 +140,7 @@ Lean 4 带来的范式跃迁，本质上是利用了形式化验证极度不对�
 - Meta AI Blog（2026-12-14）：[*Code Proof For Everybody*](https://research.meta.ai/blog/code-proof-for-everybody)
 - Lean FRO 官方路线图：[*The Lean FRO Year 4 - Part 1 Roadmap*](https://lean-lang.org/fro/roadmap/y4-1/)
 - Lean 4 内存管理核心论文：[*Counting Immutable Beans: Reference Counting Optimized for Purely Functional Programming*](https://arxiv.org/html/1908.05647v3)
+
+## 延伸讨论
+
+- [Issue #10：针对 lean 4 的拓展讨论](https://github.com/gnawux/agentic-log/issues/10)
