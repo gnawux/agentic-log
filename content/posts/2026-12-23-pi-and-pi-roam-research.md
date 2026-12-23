@@ -150,3 +150,7 @@ Pi Roam 用一套非常克制的抽象统一了数据、配置与权限（详见
 - [Armin Ronacher（@mitsuhiko）Pi Roam 看板派发 Agent 演示](https://x.com/mitsuhiko/status/2135064188901028338)
 - [Earendil 2500 万美元种子轮与 Radius 定价报道（Previously）](https://www.watchpreviously.com/news/earendil-pi-roam-25-million-seed-december-21/)
 - [DeepSeek Harness (dsh) GitHub 仓库](https://github.com/deepseek-ai/deepseek-harness)
+
+## 延伸讨论
+
+- [Issue #14：针对 Pi Roam 的问题](https://github.com/gnawux/agentic-log/issues/14)
