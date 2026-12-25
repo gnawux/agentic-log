@@ -157,3 +157,7 @@ UC Berkeley（Ion Stoica、Matei Zaharia、Joseph Gonzalez 等团队）在 [《W
 - LangChain：[Building Multi-Agent Applications with Deep Agents](https://blog.langchain.com/building-multi-agent-applications-with-deep-agents/)（2026-01-21）、[Using skills with Deep Agents](https://blog.langchain.com/using-skills-with-deep-agents/)
 - OpenAI：[A Practical Guide to Building AI Agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)
 - Manus：[Context Engineering for AI Agents: Lessons from Building Manus](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)
+
+## 延伸讨论
+
+- [Issue #26：agent 架构延伸讨论](https://github.com/gnawux/agentic-log/issues/26)
