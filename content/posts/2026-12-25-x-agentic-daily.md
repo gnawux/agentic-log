@@ -72,3 +72,7 @@ ARC-AGI 发起人 François Chollet 接连发布两条高互动技术评论（�
 - **擅长所有子任务，唯独缺少“宏观发明过程”**：Chollet 指出，当前 Agent 在真正的“发明创造（invention）”上表现很差，但在发明所需的每一项分解子任务上却都出奇地出色——真正缺失的是贯穿全局的探索与迭代过程（big-picture process），不过这一能力“看起来是可训练的”。
 - **调侃“Looped Transformer”实为 RNN 回归**：针对昨日因 GLM-5.4 开源而刷屏的 Loop Transformer 架构，Chollet 调侃深度学习界时隔数年又回到了 RNN，只是先把它从 “recurrent（循环）” 重命名为 “looped（回路）”。
 - **参考链接**：[Agent 发明能力评论](https://x.com/fchollet/status/2136153852248485997) · [Looped Transformer / RNN 评论](https://x.com/fchollet/status/2136240484607750456)
+
+## 延伸讨论
+
+- [Issue #24：判断一下 X 讨论中的各种沙箱技术](https://github.com/gnawux/agentic-log/issues/24)
