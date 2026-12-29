@@ -435,3 +435,8 @@ RDI 报告也指出，大多数 Agent 安全防御检查的是 Agent 的工具�
 - Podala Narasimha. [Containing the Autonomous Operator](https://arxiv.org/abs/2610.02861)
 - Rashidi. [The Balkanization of Execution-Security Research for AI Coding Agents](https://arxiv.org/abs/2607.05743)
 - Jing et al. [Isolation as a First-Class Principle for LLM-Agent System Safety](https://arxiv.org/abs/2607.12406)
+
+## 延伸讨论
+
+- [Issue #31：关于 Sandbox 文章(#30)的引申讨论](https://github.com/gnawux/agentic-log/issues/31)
+
