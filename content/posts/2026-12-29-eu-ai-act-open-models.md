@@ -20,6 +20,27 @@ summary: "2026 年 8 月 2 日起，欧盟 AI Office 开始对通用 AI 模型�
 
 ---
 
+## AI Act 想解决什么，用什么办法
+
+后文谈开源模型之前，先把这部法的目的和办法说清楚。第 1 条写明：改善内部市场运作，推动以人为本、值得信赖的人工智能，同时确保对健康、安全以及《基本权利宪章》所载基本权利——包括民主、法治和环境保护——的高水平保护，并支持创新 [23]。序言第 1、3、8 条补充：要用统一规则避免成员国各自立法造成市场碎片化，保障 AI 产品和服务跨境自由流动 [23]。高风险制度沿用欧盟产品安全的「新立法框架」（序言第 9 条），与既有产品安全、数据保护等法律并行 [23]。
+
+办法是按风险分层。序言第 26 条要求规则的类型和内容与风险的强度、范围相匹配 [23]；委员会和 AI Act Service Desk 把它概括为四档 [24][25]：
+
+| 风险档 | 办法 |
+| --- | --- |
+| 不可接受 | 第 5 条禁止若干实践 |
+| 高风险 | 第 6 条结合附件 I / III；合格评定、CE 标志、风险管理、数据治理、人工监督、日志与登记 |
+| 透明度 | 第 50 条：告知正在与 AI 交互、深度伪造标注等 |
+| 最小风险 | 基本不设强制义务；可自愿适用行为守则（第 95 条） |
+
+通用 AI 模型另立第五章（第 51–56 条）：训练累计算力超过 10^25 FLOP 的，推定具有高影响能力；系统性风险模型还须做模型评估、对抗测试、事件报告和网络安全保护。Code of Practice 是证明履行第 53、55 条义务的一条路径 [1][23]。义务按角色拆开：提供者、部署者、进口商、分销商各负其责 [23]。治理上，AI Office 负责 GPAI 等事项，成员国市场监管机构负责多数 AI 系统，AI Board 协调各国适用 [26][27]。违反禁止性条款最高可罚 3500 万欧元或全球年营业额 7%（取高者）；GPAI 违规最高 1500 万欧元或 3% [23][27]。符合已在官方公报公布的协调标准，可在覆盖范围内推定合规（第 40 条）[23]。创新支持包括监管沙盒（第 57 条），以及对中小企业的便利措施 [23][24]。
+
+适用分阶段：2025 年 2 月起禁止性条款，2025 年 8 月起 GPAI 义务，2026 年 8 月起多数规则；高风险义务经 Digital Omnibus 推迟，日期与下文时间线一致 [3][24][28]。
+
+批评也存在：有分析认为把横向技术套进产品安全治理，可能带上原有制度的执法弱点 [29]；也有研究指出，用训练算力阈值代理系统性风险，与真实风险的对应关系并不稳定 [30][31]。
+
+---
+
 ## 一、时间线：哪些已经生效，哪些推迟了
 
 | 时间 | 事件 |
@@ -178,6 +199,15 @@ Code of Practice 是"自愿但有实际好处"的工具：签署并遵守，即�
 20. CASRAI. [DeepSeek Publishes Policy That Can Keep Its Most Capable AI Models Off Open-Weight Download](https://casrai.org/news/deepseek-systemic-risk-policy-open-weight-release-limits-2026). December 3, 2026.
 21. AI Policy Bulletin. [When Are Open-Weight Models Too Dangerous to Release?](https://newsletter.aipolicybulletin.org/p/when-are-open-weight-models-too-dangerous)
 22. Blankvoort, Pandit, Gahntz. [Quality Assessment of Public Summary of Training Content for GPAI models required by AI Act Article 53(1)(d)](https://arxiv.org/abs/2603.13270). arXiv:2603.13270.
+23. EUR-Lex. [Regulation (EU) 2024/1689 (Artificial Intelligence Act)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689). 另见合并文本 [CELEX:02024R1689-20260727](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727)。
+24. European Commission. [AI Act | Shaping Europe’s digital future](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai).
+25. AI Act Service Desk. [What does the ‘risk-based approach’ mean?](https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/what-does-risk-based-approach-mean)
+26. European Commission. [European AI Office](https://digital-strategy.ec.europa.eu/en/policies/ai-office).
+27. European Commission. [The enforcement framework of the AI Act](https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act).
+28. AI Act Service Desk. [Article 113: Entry into force and application](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113).
+29. Malik, Solaiman. [Appraising the Institutional Framework of the EU’s Artificial Intelligence Act (AI Act)](https://doi.org/10.1007/978-3-031-98406-8_5). 2025.
+30. Hooker. [On the Limitations of Compute Thresholds as a Governance Strategy](https://arxiv.org/abs/2407.05694). arXiv:2407.05694.
+31. Ebers. [Truly Risk-based Regulation of Artificial Intelligence: How to Implement the EU’s AI Act](https://www.cambridge.org/core/journals/european-journal-of-risk-regulation/article/truly-riskbased-regulation-of-artificial-intelligence-how-to-implement-the-eus-ai-act/E526C1D0D7368F9691082220609D60F4). European Journal of Risk Regulation, 2025.
 
 ## 延伸讨论
 
