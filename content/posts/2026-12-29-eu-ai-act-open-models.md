@@ -178,3 +178,7 @@ Code of Practice 是"自愿但有实际好处"的工具：签署并遵守，即�
 20. CASRAI. [DeepSeek Publishes Policy That Can Keep Its Most Capable AI Models Off Open-Weight Download](https://casrai.org/news/deepseek-systemic-risk-policy-open-weight-release-limits-2026). December 3, 2026.
 21. AI Policy Bulletin. [When Are Open-Weight Models Too Dangerous to Release?](https://newsletter.aipolicybulletin.org/p/when-are-open-weight-models-too-dangerous)
 22. Blankvoort, Pandit, Gahntz. [Quality Assessment of Public Summary of Training Content for GPAI models required by AI Act Article 53(1)(d)](https://arxiv.org/abs/2603.13270). arXiv:2603.13270.
+
+## 延伸讨论
+
+- [Issue #40：是否有前沿模型厂商禁止了EU区域的下载](https://github.com/gnawux/agentic-log/issues/40)
