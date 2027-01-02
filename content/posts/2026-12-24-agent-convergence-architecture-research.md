@@ -161,3 +161,18 @@ UC Berkeley（Ion Stoica、Matei Zaharia、Joseph Gonzalez 等团队）在 [《W
 ## 延伸讨论
 
 - [Issue #26：agent 架构延伸讨论](https://github.com/gnawux/agentic-log/issues/26)
+
+### Issue #26：agent 架构延伸讨论 讨论整理
+
+- **提问**（[issue 正文](https://github.com/gnawux/agentic-log/issues/26)）：是否存在这样的趋势——Agent 先与个人电脑解耦跑到云端，再与人解耦，多 Agent 组成对应人类团队的「服务平台」，与前几年的 Platform Engineering 呼应？社区有无类似讨论？
+- **回答一**（[评论](https://github.com/gnawux/agentic-log/issues/26#issuecomment-8059248249)）：这是 2026 年社区的一条明确主线。
+  - **本机 → 云端后台 Agent**：[Ona](https://ona.com/guides/background-agents) 把演进划为 Code assistants → Background agents → Software factory；[Stripe Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) 每周合并 1,000+ 个由 Minion 编写、人工 review 的 PR。
+  - **与个人 1:1 解耦**：[PlatformEngineering.org 的四级成熟度](https://platformengineering.org/blog/from-idp-to-aep)为 Human in the loop → on the loop → as orchestrator → fully autonomous；[Martin Fowler 站点 Kief Morris](https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html) 讨论 why/how loop 与 Harness。
+  - **与平台工程汇流为「From IDP to AEP」**：调研中规模化的第一瓶颈是平台就绪度 27%，而非模型能力（[Why platform teams are building AEPs now](https://platformengineering.org/blog/why-platform-teams-are-building-agentic-engineering-platforms-now)）；原文引述 “Buying a model is a procurement task. Making agents usable at scale is platform engineering.” 并呼应 [Team Topologies](https://handsonarchitects.com/blog/2026/team-topologies-ai-harness-cognitive-load/)。
+  - 与原文「多 Agent 架构收敛」是同一趋势的上下两半：交互层向少数统一编排面收敛，底座层向平台工程托管的共享运行时下沉。
+  - **三条现实约束**：Agent 独立身份与追责（25% 借用人类凭证、12% 共用 service account、18% 说不清如何管 Agent 身份，见 [Agent-first IDP](https://platformengineering.org/blog/agent-first-idp-how-big-tech-and-the-clouds-are-preparing-platforms-for-agents)）；Validation Loop（35% 仍逐行人工审 diff）；没有成熟 IDP 就建不出 AEP。
+- **追问**（[评论](https://github.com/gnawux/agentic-log/issues/26#issuecomment-8059450743)）：有没有类似 OOP、Actor、Event-driven 那样的「多 Agent 架构范式」？
+- **回答二**（[评论](https://github.com/gnawux/agentic-log/issues/26#issuecomment-8059508318)）：
+  - **底层运行时**对应四类经典模型：事件驱动 Actor（[AutoGen v0.4 Core](https://www.microsoft.com/en-us/research/blog/autogen-v0-4-reimagining-the-foundation-of-agentic-ai-for-scale-extensibility-and-robustness/)）、BSP/Pregel 图状态机（[LangGraph Runtime](https://docs.langchain.com/oss/python/langgraph/pregel)）、Durable Execution（[Temporal](https://temporal.io/blog/the-durable-execution-behind-always-on-agents) / Restate / DBOS）、Blackboard/Tuple Space（[arXiv:2510.01285](https://arxiv.org/abs/2510.01285)）。
+  - **上层协作拓扑**收敛为五种模式：Sequential/Pipeline、Concurrent Fan-out/Fan-in、Orchestrator-Workers/Hierarchical、Handoff/Swarm、Group Chat/Evaluator-Optimizer（[Azure](https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns) 与 [Google Cloud](https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system) 架构中心的模式词表）。
+  - **与传统分布式范式的三个分水岭**：IPC 是有损上下文压缩；「确定性骨架 + 概率性节点」；容错从防宕机扩展到防幻觉与防越权。

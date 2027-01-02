@@ -76,3 +76,13 @@ ARC-AGI 发起人 François Chollet 接连发布两条高互动技术评论（�
 ## 延伸讨论
 
 - [Issue #24：判断一下 X 讨论中的各种沙箱技术](https://github.com/gnawux/agentic-log/issues/24)
+
+### Issue #24：判断一下 X 讨论中的各种沙箱技术 讨论整理
+
+- **提问**（[issue 正文](https://github.com/gnawux/agentic-log/issues/24)）：作为 Kata Containers 发起人之一，看到「Agent 沙箱隔离边界之争」只围绕 Firecracker 与 gVisor。想确认 Kata 缺席是因为缺 KOL、缺公开案例，还是其他原因——各方做技术对比时，往往只精心调优自己的方案。
+- **回答**（[评论](https://github.com/gnawux/agentic-log/issues/24#issuecomment-8054391367)）归纳为四重因素叠加：
+  1. **概念分层错位**：Firecracker 是底层 VMM；Kata 是 OCI/CRI 运行时层，可插拔 QEMU、Cloud Hypervisor、Dragonball，也可用 Firecracker（`kata-fc`）。X 上的产品叙事简化成「MicroVM = Firecracker，用户态内核 = gVisor」二选一，Kata 被折叠掉。
+  2. **调优不对称**：公开对比多沿用 Kata「Go runtime + 默认 QEMU」的出厂印象（如 [bex.co 三方拆解](https://bex.co/blog/2026/09/22/gvisor-vs-kata-vs-firecracker-agent-sandbox-isolation)、[NeevCloud 对比](https://neevcloud.com/blogs/gvisor-vs-firecracker-vs-kata-ai-agent-sandbox-isolation)），常把 Kata 标成冷启动 500ms–1s+、单沙箱内存 50–130MB；Firecracker 一方则常拿深度调优后的 golden snapshot 恢复时间（几十毫秒）或裸 VMM 约 125ms 启动来比。NeevCloud 引用的端到端实测显示，把完整容器拉起链路算进去后，三者启动耗时在 444–2,422 ms，差距没有宣传数字悬殊。Kata 4.0（2026-07-22）默认切到 Rust 的 `runtime-rs` 并引入 Dragonball 进程内 VMM（[OpenInfra 4.0 发布公告](https://www.prnewswire.com/news-releases/kata-containers-4-0-cements-the-projects-role-as-the-open-source-standard-for-sandboxing-ai-agents-302832233.html)），但 X 上的讨论尚未跟上。
+  3. **不是缺生产案例，而是缺面向 AI 应用开发者的爆款产品与 X 上的 KOL**：Kata 的案例集中在企业 K8s/云基础设施——例如 [Kubernetes agent-sandbox](https://agent-sandbox.sigs.k8s.io/docs/use-cases/kata-containers-isolation/) 把 Kata 作为一等隔离运行时，并提供 [kata-fc + SandboxWarmPool 方案](https://agent-sandbox.sigs.k8s.io/docs/use-cases/examples/firecracker-sandbox/)（启动约 125ms）；以及 AKS/OpenShift 机密容器等。这些团队较少在 X 上传播。
+  4. **真实工程短板**：运行中 VM 的 checkpoint/restore（暂停、带内存恢复/fork）尚未闭环（[kata-containers#13754](https://github.com/kata-containers/kata-containers/issues/13754)：Go runtime 的 `PauseVM`/`SaveVM`/`ResumeVM` 仍是 no-op stub，`runtime-rs` 的 `save_vm` 尚未实现）；`kata-fc` 需要为 containerd 单独配置 [devmapper snapshotter 与块设备后端](https://github.com/kata-containers/kata-containers/blob/main/docs/how-to/how-to-use-kata-containers-with-firecracker.md)；缺少脱离 K8s 的轻量入口。
+  - **小结**：若基于 Kata 4.0（`runtime-rs` + Dragonball / `kata-fc`）补齐 checkpoint/restore，并给出同等调优口径、可复现的端到端基准，Kata 在企业级/自托管 Agent 沙箱中很有竞争力。
